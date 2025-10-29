@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Neural Network Prediction</title>
+    <style>
+        body { font-family: Arial; margin: 50px; }
+        .upload-box { border: 1px solid #ccc; padding: 20px; width: 400px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #999; padding: 5px; text-align: center; }
+    </style>
+</head>
+<body>
+    <h2>Upload Dataset for Prediction</h2>
+    <div class="upload-box">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="dataset" accept=".csv" required><br><br>
+            <input type="submit" value="Run Prediction">
+        </form>
+    </div>
+
+    {% if result %}
+        <h3>Results Preview:</h3>
+        {{ result|safe }}
+    {% endif %}
+</body>
+</html>
